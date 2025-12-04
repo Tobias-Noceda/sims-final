@@ -1,5 +1,11 @@
+# IDE files
+.vscode/
+.idea/
+*.iml
+
 # Compiled class file
 *.class
+target/*
 
 # Log file
 *.log
@@ -18,7 +24,22 @@
 *.zip
 *.tar.gz
 *.rar
+venv/
+.env
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+*.code-workspace
+out/
+class/
+/venv
+in/
+out/
+results/
+notvenv/
+_pycache_/
+*.pyc
+*.png
+*.mp4
