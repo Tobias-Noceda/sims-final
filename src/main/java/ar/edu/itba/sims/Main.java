@@ -10,7 +10,11 @@ import ar.edu.itba.sims.vectors.Vector3D;
 
 public class Main {
 
-    private static final Double G = 6.67430e-11;
+    // Scaled parameters for 2-minute orbit (see scale.md for full justification)
+    // Time scaling factor τ = 263,130 (real year / 120 seconds)
+    // G scaled by τ² to maintain orbital dynamics
+    // Velocity scaled by τ to match new period
+    private static final Double G = 4.618e0; // Scaled from 6.67430e-11
     private static final Double H = 0.01;
 
     private static final Particle<Vector3D> SUN = new Particle<>(
@@ -23,7 +27,7 @@ public class Main {
     private static final Particle<Vector3D> EARTH = new Particle<>(
             1,
             new Vector3D(147_098_074_000.0, 0.0, 0.0),
-            new Vector3D(0.0, 30_290.0, 0.0),
+            new Vector3D(0.0, 30_290.0 * 263_130, 0.0), // Scaled velocity: 7,969,398,700 m/s
             6_371_000,
             5.972e24);
 
@@ -34,8 +38,8 @@ public class Main {
             0.0,
             0.0);
 
-    private static Integer simulationTimeDuration = 25; // in seconds
-    private static Double dt = 1e-5;
+    private static Integer simulationTimeDuration = 120; // 2 minutes for full orbit
+    private static Double dt = 0.001; // 1ms time step for accurate scaled orbit integration
 
     private static void parseArgs(String[] args) throws IllegalArgumentException {
         for (int i = 0; i < args.length; i++) {
