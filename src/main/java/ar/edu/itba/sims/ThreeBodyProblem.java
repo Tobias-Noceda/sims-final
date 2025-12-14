@@ -35,7 +35,8 @@ public class ThreeBodyProblem {
         this.integratorType = integratorType;
         this.particles = List.of(
                 firstParticle,
-                secondParticle);
+                secondParticle,
+                thirdParticle);
         this.particleIntegrators = initialize(particles, dt);
     }
 

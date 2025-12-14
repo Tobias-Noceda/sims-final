@@ -5,6 +5,7 @@ import ar.edu.itba.sims.vectors.Vector;
 public class Particle<V extends Vector<V>> {
 
     private final int id;
+    private final double radius;
     private final Double mass;
     private V position;
     private V velocity;
@@ -16,6 +17,7 @@ public class Particle<V extends Vector<V>> {
         this.velocity = velocity;
         this.acceleration = position.multiply(0.0);
         this.mass = mass;
+        this.radius = radius;
     }
 
     // Getters
@@ -37,6 +39,10 @@ public class Particle<V extends Vector<V>> {
 
     public Double getMass() {
         return mass;
+    }
+
+    public double getRadius() {
+        return radius;
     }
 
     // Setters
@@ -79,8 +85,10 @@ public class Particle<V extends Vector<V>> {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof Particle)) return false;
+        if (this == obj)
+            return true;
+        if (!(obj instanceof Particle))
+            return false;
         Particle<?> other = (Particle<?>) obj;
         return id == other.id;
     }
